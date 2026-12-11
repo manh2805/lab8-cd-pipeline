@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Bảng so sánh CI vs CD</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#fff;color:#1f2328;margin:24px}
+h2{margin:0 0 4px}p{margin:0 0 14px;color:#57606a}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid #d0d7de;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f6f8fa}td:first-child{font-weight:600;background:#fafbfc;width:170px}
+pre{background:#f6f8fa;border:1px solid #d0d7de;padding:10px;font-size:13px;margin-top:14px}
+</style></head><body>
+<h2>Lab 8 — Bảng so sánh CI (Bài 7) vs CD (Bài 8)</h2>
+<p>Đặng Đức Mạnh — DTC235180119 · Dựa trên pipeline thực tế: Lab 7 <code>devops-lab7-ci-demo</code> và Lab 8 <code>lab8-cd-pipeline</code></p>
+<table>
+<tr><th>Tiêu chí</th><th>CI (Bài 7)</th><th>CD (Bài 8)</th></tr>
+<tr><td>Mục đích</td><td>Kiểm tra code có lỗi không (build, test, phân tích chất lượng)</td><td>Đưa code đến tay người dùng (đóng gói image, phát hành, triển khai)</td></tr>
+<tr><td>Output</td><td>File <code>.jar</code> / artifact đẩy lên Nexus</td><td>Docker image trên Docker Hub (<code>manh2805/devops-lab8-app</code>) + container đang chạy</td></tr>
+<tr><td>Công cụ</td><td>Jenkins, Maven, SonarQube, Nexus</td><td>Jenkins, Docker, Docker Compose, Docker Hub (sau này K8s)</td></tr>
+<tr><td>Câu hỏi trả lời</td><td>"An toàn để merge?"</td><td>"Sẵn sàng production?"</td></tr>
+<tr><td>Tần suất</td><td>Mỗi commit / pull request</td><td>Mỗi lần CI pass (hoặc mỗi lần phát hành)</td></tr>
+<tr><td>Thất bại nghĩa là</td><td>Code có bug, test fail, vi phạm Quality Gate</td><td>Deployment lỗi: build image fail, push bị từ chối, container không healthy</td></tr>
+<tr><td>Các stage</td><td>Checkout → Build → Test → SonarQube → Package → Publish (Nexus)</td><td>Checkout → Docker Build → Scan → Push → Deploy → Verify</td></tr>
+</table>
+<pre>Developer push ──▶ CI (Bài 7): Build ▸ Test ▸ Sonar ▸ Package ──(pass)──▶ CD (Bài 8): Docker Build ▸ Push Hub ▸ Deploy ▸ Verify ──▶ User
+Continuous Delivery  = tự động tới bước "sẵn sàng deploy", bấm duyệt để lên production
+Continuous Deployment = tự động deploy luôn lên production khi pipeline xanh (như Lab 8: stage Deploy Container chạy tự động)</pre>
+</body></html>
