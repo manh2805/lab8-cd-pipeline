@@ -1,0 +1,4 @@
+Ho ten: Dang Duc Manh
+MSSV: DTC235180119
+Lab 8: Phat hanh lien tuc (CD) - Docker & Jenkins CD Pipeline
+GitHub: https://github.com/manh2805/lab8-cd-pipeline
